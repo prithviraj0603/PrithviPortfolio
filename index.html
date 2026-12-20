@@ -78,7 +78,7 @@
       transform: translate3d(0, 0, 0) scale(1.06);
       transform-origin: center center;
       will-change: transform;
-      filter: contrast(1.06) saturate(1.08) brightness(0.9);
+      filter: blur(10px) contrast(1.06) saturate(1.08) brightness(0.84);
     }
     #parallax-bg-vignette {
       position: absolute;
@@ -86,6 +86,16 @@
       background:
         radial-gradient(ellipse 80% 70% at 50% 35%, rgba(20, 4, 6, 0.08) 0%, rgba(12, 2, 4, 0.58) 100%),
         linear-gradient(180deg, rgba(16, 3, 5, 0.42) 0%, rgba(16, 3, 5, 0.16) 45%, rgba(12, 2, 4, 0.62) 100%);
+    }
+
+    /* Lightweight frosted glass sheet between the blurred background scene and portfolio content */
+    #bg-glass-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(18, 5, 7, 0.32) 52%, rgba(10, 2, 4, 0.46) 100%);
+      box-shadow: inset 0 0 110px rgba(255, 255, 255, 0.05);
     }
 
     /* Ensure all page content floats above the fixed background */
@@ -126,184 +136,139 @@
     }
 
     /* ===================================================================== */
-    /* MINIMALIST 3D DIAGONAL VIDEO SHOWCASE STAGE (PURE #000000)            */
+    /* PIN 1: CONTINUOUS 3D REVOLVING CONCAVE GALLERY (BLURRY STRETCHY EDGES)*/
     /* ===================================================================== */
     #portfolio {
-      background: #000000 !important;
       position: relative;
-      z-index: 12;
-      overflow: hidden;
-    }
-    #showcase-stage {
-      perspective: 1600px;
-      transform-style: preserve-3d;
-    }
-    #showcase-stack {
-      position: relative;
-      width: min(760px, 90vw);
-      aspect-ratio: 16 / 10;
-      transform-style: preserve-3d;
-    }
-    #showcase-stack .project-card {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 14px;
-      overflow: visible;
-      border: none !important;
-      cursor: pointer;
-      transform-origin: center center;
-      transition:
-        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.55s ease,
-        box-shadow 0.55s ease;
-      will-change: transform, opacity;
-    }
-    #showcase-stack .card-media {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    /* Slot 0: Front-Left — Light studio gray mood (#E4E4E4–#CFCFCF) */
-    #showcase-stack .project-card[data-slot="0"] {
-      z-index: 30;
-      opacity: 1;
-      transform: translate3d(-17%, 11%, 95px) rotateY(4deg) rotateX(2deg) scale(0.84);
-      box-shadow:
-        0 40px 90px -18px rgba(0, 0, 0, 0.92),
-        0 14px 34px -8px rgba(0, 0, 0, 0.68),
-        0 0 0 0 transparent;
-      filter: brightness(1.03) contrast(1.02);
-    }
-    #showcase-stack .project-card[data-slot="0"] .card-media {
-      background: linear-gradient(135deg, #E4E4E4 0%, #CFCFCF 100%);
-    }
-    #showcase-stack .project-card[data-slot="0"] .card-mood-tint {
-      background: linear-gradient(180deg, rgba(228, 228, 228, 0.14) 0%, rgba(207, 207, 207, 0.04) 45%, rgba(18, 14, 12, 0.52) 100%);
-    }
-    /* Slot 1: Middle — Cool slate/concrete gray mood (#4A4E52, #2A2D30, #7A7D80) */
-    #showcase-stack .project-card[data-slot="1"] {
-      z-index: 20;
-      opacity: 0.96;
-      transform: translate3d(2%, -1%, 0px) rotateY(4deg) rotateX(2deg) scale(0.77);
-      box-shadow:
-        0 34px 80px -20px rgba(0, 0, 0, 0.94),
-        0 10px 28px -10px rgba(0, 0, 0, 0.72);
-      filter: brightness(0.86) saturate(0.78) contrast(1.05);
-    }
-    #showcase-stack .project-card[data-slot="1"] .card-media {
-      background: linear-gradient(135deg, #7A7D80 0%, #4A4E52 46%, #2A2D30 100%);
-    }
-    #showcase-stack .project-card[data-slot="1"] .card-mood-tint {
-      background: linear-gradient(145deg, rgba(122, 125, 128, 0.24) 0%, rgba(74, 78, 82, 0.18) 50%, rgba(42, 45, 48, 0.58) 100%);
-    }
-    /* Small rounded folder-style tab protruding from the middle card's top-left edge */
-    #showcase-stack .folder-tab {
-      position: absolute;
-      top: -19px;
-      left: 22px;
-      height: 20px;
-      padding: 0 13px;
-      border-radius: 9px 9px 0 0;
-      background: linear-gradient(180deg, #62666B 0%, #3E4246 100%);
-      display: flex;
-      align-items: center;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    #showcase-stack .project-card[data-slot="1"] .folder-tab {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    /* Slot 2: Back-Right — Dark charcoal (#181818–#242424) + warm orange-red edge glow (#C84B24–#E05A2B) */
-    #showcase-stack .project-card[data-slot="2"] {
       z-index: 10;
-      opacity: 0.88;
-      transform: translate3d(21%, -13%, -95px) rotateY(4deg) rotateX(2deg) scale(0.70);
-      box-shadow:
-        0 28px 70px -18px rgba(0, 0, 0, 0.96),
-        14px -10px 48px -12px rgba(224, 90, 43, 0.46),
-        -4px 0 36px -14px rgba(200, 75, 36, 0.32);
-      filter: brightness(0.68) contrast(1.08);
+      overflow: hidden;
     }
-    #showcase-stack .project-card[data-slot="2"] .card-media {
-      background: linear-gradient(135deg, #242424 0%, #181818 100%);
+    #concave-stage {
+      perspective: 1150px;
+      perspective-origin: 50% 50%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
     }
-    #showcase-stack .project-card[data-slot="2"] .card-mood-tint {
-      background:
-        radial-gradient(ellipse 65% 85% at 96% 24%, rgba(224, 90, 43, 0.42) 0%, rgba(200, 75, 36, 0.16) 42%, transparent 74%),
-        linear-gradient(180deg, rgba(24, 24, 24, 0.25) 0%, rgba(16, 16, 16, 0.62) 100%);
+    #concave-wall {
+      position: relative;
+      width: 100%;
+      height: clamp(270px, 31vw, 390px);
+      transform-style: preserve-3d;
     }
-    /* Hidden cards tucked behind stack */
-    #showcase-stack .project-card[data-slot="hidden"] {
-      z-index: 1;
-      opacity: 0;
-      pointer-events: none;
-      transform: translate3d(34%, -22%, -180px) rotateY(4deg) rotateX(2deg) scale(0.62);
-    }
-    /* Hover-to-focus lift */
-    #showcase-stack .project-card[data-slot="0"]:hover {
-      transform: translate3d(-17%, 8.5%, 118px) rotateY(2deg) rotateX(1deg) scale(0.865);
-      filter: brightness(1.08) contrast(1.04);
-    }
-    #showcase-stack .project-card[data-slot="1"]:hover {
-      transform: translate3d(2%, -5%, 36px) rotateY(2deg) rotateX(1deg) scale(0.805);
-      filter: brightness(1.0) saturate(0.95) contrast(1.04);
-      box-shadow: 0 42px 92px -18px rgba(0, 0, 0, 0.96), 0 0 40px -12px rgba(255, 255, 255, 0.14);
-    }
-    #showcase-stack .project-card[data-slot="2"]:hover {
-      transform: translate3d(21%, -16.5%, -55px) rotateY(2deg) rotateX(1deg) scale(0.735);
-      filter: brightness(0.92) contrast(1.06);
-      box-shadow:
-        0 38px 86px -18px rgba(0, 0, 0, 0.96),
-        18px -12px 62px -10px rgba(224, 90, 43, 0.64);
-    }
-    /* Outlined white arrow cursor gliding from beneath the stack toward the middle card */
-    @keyframes cursorGlide {
-      0%   { transform: translate(-26px, 92px) scale(0.95); opacity: 0; }
-      18%  { opacity: 0.95; }
-      52%  { transform: translate(12px, -6px) scale(1); opacity: 1; }
-      68%  { transform: translate(12px, -6px) scale(0.88); opacity: 1; }
-      84%  { transform: translate(12px, -6px) scale(1); opacity: 0.9; }
-      100% { transform: translate(-26px, 92px) scale(0.95); opacity: 0; }
-    }
-    #showcase-cursor {
+    .concave-card {
       position: absolute;
       left: 50%;
-      top: 52%;
-      z-index: 45;
-      pointer-events: none;
-      animation: cursorGlide 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-      transition: opacity 0.3s ease;
+      top: 50%;
+      width: clamp(148px, 16vw, 218px);
+      aspect-ratio: 4 / 4.6;
+      border-radius: 13px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #14080A;
+      box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.72);
+      transform-style: preserve-3d;
+      will-change: transform, filter, opacity;
+      transition: box-shadow 0.35s ease;
     }
-    #showcase-stage:hover #showcase-cursor {
-      opacity: 0 !important;
-      animation-play-state: paused;
+    .concave-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: translateZ(0);
+      backface-visibility: hidden;
     }
-    @media (max-width: 640px) {
-      #showcase-stack {
-        width: 92vw;
+    .concave-card:hover {
+      filter: blur(0px) brightness(1.12) contrast(1.04) !important;
+      box-shadow: 0 28px 60px -12px rgba(255, 85, 0, 0.48);
+      z-index: 40 !important;
+    }
+    .concave-play-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(0,0,0,0.34) 0%, transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .concave-card:hover .concave-play-badge {
+      opacity: 1;
+    }
+    @media (max-width: 768px) {
+      #concave-wall {
+        height: 250px;
       }
-      #showcase-stack .project-card[data-slot="0"] {
-        transform: translate3d(-8%, 10%, 70px) scale(0.86);
+      .concave-card {
+        width: 34vw;
       }
-      #showcase-stack .project-card[data-slot="1"] {
-        transform: translate3d(2%, -1%, 0px) scale(0.79);
-      }
-      #showcase-stack .project-card[data-slot="2"] {
-        transform: translate3d(12%, -12%, -70px) scale(0.72);
-      }
+    }
+
+    /* ===================================================================== */
+    /* PIN 2: STAGGERED ZIG-ZAG DARK GLASS WORKFLOW                          */
+    /* ===================================================================== */
+    .wf-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(22, 14, 16, 0.78) 0%, rgba(12, 8, 10, 0.88) 100%);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      box-shadow:
+        0 26px 64px -18px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 130, 58, 0.26);
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s ease;
+    }
+    .wf-card:hover {
+      border-color: rgba(255, 122, 47, 0.42);
+      box-shadow:
+        0 30px 72px -18px rgba(255, 85, 0, 0.22),
+        inset 0 1px 0 rgba(255, 140, 70, 0.42);
+    }
+    .wf-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .wf-option:hover {
+      border-color: rgba(255, 122, 47, 0.45);
+      background: rgba(255, 122, 47, 0.08);
+    }
+    .wf-option.is-active {
+      border-color: rgba(255, 122, 47, 0.85);
+      background: rgba(255, 122, 47, 0.12);
+      box-shadow: 0 0 24px -6px rgba(255, 122, 47, 0.45);
+    }
+    .wf-radio {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.25s ease;
+    }
+    .wf-option.is-active .wf-radio {
+      border-color: #FF7A2F;
+    }
+    .wf-option.is-active .wf-radio::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #FF7A2F;
+      box-shadow: 0 0 8px #FF7A2F;
     }
     /* Glass pills & inputs */
     .pill-btn {
@@ -663,6 +628,9 @@
     <div id="parallax-bg-vignette"></div>
   </div>
 
+  <!-- FULL-VIEWPORT FROSTED GLASS SHEET BETWEEN BACKGROUND SCENE & CONTENT -->
+  <div id="bg-glass-sheet" aria-hidden="true"></div>
+
   <!-- SCROLL PROGRESS BAR & CUSTOM MAGNETIC CURSOR -->
   <div id="scroll-progress" aria-hidden="true"></div>
   <div id="cursor-ring" aria-hidden="true"></div>
@@ -1016,32 +984,32 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 5. SELECTED PROJECTS / MINIMALIST 3D DIAGONAL VIDEO SHOWCASE          -->
+    <!-- 5. SELECTED PROJECTS / 3D CONCAVE GALLERY WALL (THUMBNAIL -> CLICK)   -->
     <!-- ===================================================================== -->
-    <section id="portfolio" class="w-full min-h-[88vh] sm:min-h-[94vh] flex flex-col justify-between py-14 sm:py-20 bg-black relative">
-      <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 flex-1 flex flex-col justify-between">
+    <section id="portfolio" class="py-16 sm:py-24 relative">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
 
-        <!-- Minimal Top Editorial Caption -->
-        <div class="flex items-end justify-between gap-6 reveal">
-          <div>
+        <!-- Minimal Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
+          <div class="space-y-2.5">
             <div class="eyebrow">Selected Projects</div>
-            <h2 class="font-display font-bold text-[24px] sm:text-[30px] leading-tight tracking-[-0.03em] text-white mt-2">
-              Ideas Brought <span class="text-orange">to Life.</span>
+            <h2 class="font-display font-extrabold text-[34px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-ink">
+              Ideas I've Brought <span class="text-orange">to Life.</span>
             </h2>
           </div>
-          <span class="hidden sm:inline-block text-[11px] font-medium tracking-[0.14em] uppercase text-white/40">
-            Click back cards to focus · Click front to play
-          </span>
+          <p class="text-xs sm:text-[13px] text-ink-muted max-w-xs leading-relaxed">
+            Browse the 3D gallery wall — click any project thumbnail to play its full HD demo.
+          </p>
         </div>
 
-        <!-- Centered Full-Bleed 3D Diagonal Overlapping Card Stack (~65-75% Empty Black Space) -->
-        <div id="showcase-stage" class="flex-1 flex items-center justify-center py-20 sm:py-28 my-auto relative">
-          <div id="showcase-stack" class="relative">
+        <!-- 3D Concave Cylindrical Gallery Wall -->
+        <div id="concave-stage" class="w-full py-4 sm:py-8 reveal">
+          <div id="concave-wall">
 
             <!-- Project 1: DEALORA -->
             <article
-              class="project-card group"
-              data-slot="0"
+              class="project-card concave-card"
+              data-index="0"
               data-title="DEALORA"
               data-category="Web Development"
               data-desc="A product discovery platform helping users explore products, discover deals, and find useful recommendations."
@@ -1050,17 +1018,18 @@
               data-poster="./assets/project-dealora.jpg"
               data-url="https://dealora-75op.onrender.com/"
             >
-              <span class="folder-tab">01 · Reel</span>
-              <div class="card-media">
-                <video src="./assets/demo-dealora.mp4" poster="./assets/project-dealora.jpg" muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                <div class="card-mood-tint absolute inset-0 pointer-events-none"></div>
+              <video src="./assets/demo-dealora.mp4#t=2.0" poster="./assets/project-dealora.jpg" muted playsinline preload="metadata"></video>
+              <div class="concave-play-badge">
+                <span class="w-12 h-12 rounded-full bg-orange/90 text-white flex items-center justify-center shadow-orange-glow">
+                  <span class="material-symbols-outlined text-[24px] ml-0.5">play_arrow</span>
+                </span>
               </div>
             </article>
 
             <!-- Project 2: MATH AI -->
             <article
-              class="project-card group"
-              data-slot="1"
+              class="project-card concave-card"
+              data-index="1"
               data-title="MATH AI"
               data-category="AI-Powered Web App"
               data-desc="An AI-powered mathematics platform designed to make mathematical problem-solving and learning more accessible."
@@ -1069,17 +1038,18 @@
               data-poster="./assets/project-mathai.jpg"
               data-url="https://mathai-s6wb.onrender.com/"
             >
-              <span class="folder-tab">02 · Reel</span>
-              <div class="card-media">
-                <video src="./assets/demo-mathai.mp4" poster="./assets/project-mathai.jpg" muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                <div class="card-mood-tint absolute inset-0 pointer-events-none"></div>
+              <video src="./assets/demo-mathai.mp4#t=2.0" poster="./assets/project-mathai.jpg" muted playsinline preload="metadata"></video>
+              <div class="concave-play-badge">
+                <span class="w-12 h-12 rounded-full bg-orange/90 text-white flex items-center justify-center shadow-orange-glow">
+                  <span class="material-symbols-outlined text-[24px] ml-0.5">play_arrow</span>
+                </span>
               </div>
             </article>
 
             <!-- Project 3: SHAGUN BEAUTY -->
             <article
-              class="project-card group"
-              data-slot="2"
+              class="project-card concave-card"
+              data-index="2"
               data-title="SHAGUN BEAUTY"
               data-category="Business Website"
               data-desc="A luxury bridal studio and beauty parlour website featuring interactive service filtering, video reels, client testimonials, and appointment booking."
@@ -1088,17 +1058,18 @@
               data-poster="./assets/project-shagun.jpg"
               data-url="https://shagun-beauty-1.onrender.com/"
             >
-              <span class="folder-tab">03 · Reel</span>
-              <div class="card-media">
-                <video src="./assets/demo-shagun-beauty.mp4" poster="./assets/project-shagun.jpg" muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                <div class="card-mood-tint absolute inset-0 pointer-events-none"></div>
+              <video src="./assets/demo-shagun-beauty.mp4#t=2.0" poster="./assets/project-shagun.jpg" muted playsinline preload="metadata"></video>
+              <div class="concave-play-badge">
+                <span class="w-12 h-12 rounded-full bg-orange/90 text-white flex items-center justify-center shadow-orange-glow">
+                  <span class="material-symbols-outlined text-[24px] ml-0.5">play_arrow</span>
+                </span>
               </div>
             </article>
 
             <!-- Project 4: URBAN HARVEST -->
             <article
-              class="project-card group"
-              data-slot="hidden"
+              class="project-card concave-card"
+              data-index="3"
               data-title="URBAN HARVEST"
               data-category="Hospitality & Dining"
               data-desc="A fine-dining & nocturnal cocktail sanctuary website featuring curated tasting menus, visual gallery showcases, and an interactive table reservation system."
@@ -1106,17 +1077,18 @@
               data-video="./assets/demo-urban-harvest.mp4"
               data-url=""
             >
-              <span class="folder-tab">04 · Reel</span>
-              <div class="card-media">
-                <video src="./assets/demo-urban-harvest.mp4" muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                <div class="card-mood-tint absolute inset-0 pointer-events-none"></div>
+              <video src="./assets/demo-urban-harvest.mp4#t=2.5" muted playsinline preload="metadata"></video>
+              <div class="concave-play-badge">
+                <span class="w-12 h-12 rounded-full bg-orange/90 text-white flex items-center justify-center shadow-orange-glow">
+                  <span class="material-symbols-outlined text-[24px] ml-0.5">play_arrow</span>
+                </span>
               </div>
             </article>
 
             <!-- Project 5: AURELIA -->
             <article
-              class="project-card group"
-              data-slot="hidden"
+              class="project-card concave-card"
+              data-index="4"
               data-title="AURELIA"
               data-category="Luxury Editorial Website"
               data-desc="An editorial Mayfair fine-dining website featuring interactive course tabs, chef storytelling, private Ember Room booking, and table reservations."
@@ -1124,17 +1096,18 @@
               data-video="./assets/demo-aurelia.mp4"
               data-url=""
             >
-              <span class="folder-tab">05 · Reel</span>
-              <div class="card-media">
-                <video src="./assets/demo-aurelia.mp4" muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                <div class="card-mood-tint absolute inset-0 pointer-events-none"></div>
+              <video src="./assets/demo-aurelia.mp4#t=2.5" muted playsinline preload="metadata"></video>
+              <div class="concave-play-badge">
+                <span class="w-12 h-12 rounded-full bg-orange/90 text-white flex items-center justify-center shadow-orange-glow">
+                  <span class="material-symbols-outlined text-[24px] ml-0.5">play_arrow</span>
+                </span>
               </div>
             </article>
 
             <!-- Project 6: THE DAILY BREW -->
             <article
-              class="project-card group"
-              data-slot="hidden"
+              class="project-card concave-card"
+              data-index="5"
               data-title="THE DAILY BREW"
               data-category="Specialty Coffee & Roastery"
               data-desc="A specialty coffee shop and roastery website featuring mood-based pour recommendations, interactive menu filtering, artisan gallery carousels, and table reservations."
@@ -1142,17 +1115,18 @@
               data-video="./assets/demo-daily-brew.mp4"
               data-url=""
             >
-              <span class="folder-tab">06 · Reel</span>
-              <div class="card-media">
-                <video src="./assets/demo-daily-brew.mp4" muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                <div class="card-mood-tint absolute inset-0 pointer-events-none"></div>
+              <video src="./assets/demo-daily-brew.mp4#t=2.5" muted playsinline preload="metadata"></video>
+              <div class="concave-play-badge">
+                <span class="w-12 h-12 rounded-full bg-orange/90 text-white flex items-center justify-center shadow-orange-glow">
+                  <span class="material-symbols-outlined text-[24px] ml-0.5">play_arrow</span>
+                </span>
               </div>
             </article>
 
             <!-- Project 7: THE STORIES BY DEEP -->
             <article
-              class="project-card group"
-              data-slot="hidden"
+              class="project-card concave-card"
+              data-index="6"
               data-title="THE STORIES BY DEEP"
               data-category="Wedding Cinematography"
               data-desc="A luxury wedding films and editorial pre-wedding cinematography website featuring signature video reels, curved 3D moment galleries, interactive destination cards, and booking inquiries."
@@ -1160,41 +1134,35 @@
               data-video="./assets/demo-stories-by-deep.mp4"
               data-url=""
             >
-              <span class="folder-tab">07 · Reel</span>
-              <div class="card-media">
-                <video src="./assets/demo-stories-by-deep.mp4" muted loop playsinline preload="metadata" class="w-full h-full object-cover"></video>
-                <div class="card-mood-tint absolute inset-0 pointer-events-none"></div>
+              <video src="./assets/demo-stories-by-deep.mp4#t=2.5" muted playsinline preload="metadata"></video>
+              <div class="concave-play-badge">
+                <span class="w-12 h-12 rounded-full bg-orange/90 text-white flex items-center justify-center shadow-orange-glow">
+                  <span class="material-symbols-outlined text-[24px] ml-0.5">play_arrow</span>
+                </span>
               </div>
             </article>
 
-            <!-- Outlined White Arrow Cursor gliding from beneath the stack toward the middle card -->
-            <div id="showcase-cursor" aria-hidden="true">
-              <svg width="28" height="32" viewBox="0 0 28 32" fill="none">
-                <path d="M4 3L23.5 16.5L13.5 18.2L9.2 28L4 3Z" fill="rgba(0,0,0,0.45)" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
-              </svg>
-            </div>
           </div>
         </div>
 
-        <!-- Minimal Bottom Control Rail -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-4">
-          <div class="space-y-1">
-            <div id="showcase-active-cat" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">Web Development</div>
-            <h3 id="showcase-active-title" class="font-display font-bold text-xl sm:text-2xl text-white tracking-[-0.02em]">DEALORA</h3>
+        <!-- Clean Minimal Controls & Active Project Caption -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 reveal">
+          <div>
+            <span id="concave-cat" class="text-[11px] font-bold uppercase tracking-[0.18em] text-orange block">Hospitality &amp; Dining</span>
+            <h3 id="concave-title" class="font-display font-bold text-xl sm:text-2xl text-ink mt-0.5">URBAN HARVEST</h3>
           </div>
-
           <div class="flex items-center gap-3">
-            <button type="button" id="showcase-play-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-orange text-white text-[11px] font-bold uppercase tracking-wider transition-all duration-300">
+            <button type="button" id="concave-play-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-orange hover:bg-orange-deep text-white text-[11px] font-bold uppercase tracking-wider shadow-orange-glow transition-all">
               <span class="material-symbols-outlined text-[16px]">play_arrow</span>
-              <span>Play Reel</span>
+              <span>Watch Demo</span>
             </button>
-            <button type="button" id="proj-prev" aria-label="Previous project" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white hover:text-black text-white flex items-center justify-center transition-all duration-300">
+            <button type="button" id="proj-prev" aria-label="Rotate gallery left" class="w-10 h-10 rounded-full border border-white/20 hover:border-orange hover:bg-orange text-white flex items-center justify-center transition-all">
               <span class="material-symbols-outlined text-[18px]">arrow_back</span>
             </button>
-            <button type="button" id="proj-next" aria-label="Next project" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white hover:text-black text-white flex items-center justify-center transition-all duration-300">
+            <button type="button" id="proj-next" aria-label="Rotate gallery right" class="w-10 h-10 rounded-full border border-white/20 hover:border-orange hover:bg-orange text-white flex items-center justify-center transition-all">
               <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
             </button>
-            <span id="proj-counter" class="text-xs font-display font-semibold text-white/60 ml-1 tabular-nums">01 / 07</span>
+            <span id="proj-counter" class="text-xs font-display font-bold text-ink-muted ml-1 tabular-nums">04 / 07</span>
           </div>
         </div>
 
@@ -1202,53 +1170,170 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 6. PROCESS SECTION (Real Interactive 3D Rotating Torus Canvas!)       -->
+    <!-- 6. PROCESS SECTION (Staggered Zig-Zag Workflow + Glowing Connectors)  -->
     <!-- ===================================================================== -->
     <section id="process" class="py-16 sm:py-24 relative">
-      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="max-w-[1060px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
 
-          <!-- Left: Real 3D Glossy Black & Orange Torus Ring with Orbiting Energy Trails -->
-          <div class="lg:col-span-4 flex items-center justify-center reveal">
-            <div class="relative w-[300px] h-[250px] sm:w-[340px] sm:h-[270px] flex items-center justify-center">
-              <div aria-hidden="true" class="absolute w-48 h-48 rounded-full bg-orange/20 blur-[60px] pointer-events-none"></div>
-              <canvas id="torus-canvas" width="380" height="300" class="w-full h-full"></canvas>
-            </div>
-          </div>
-
-          <!-- Center Heading -->
-          <div class="lg:col-span-4 space-y-4 reveal">
-            <div class="eyebrow">My Process</div>
-            <h2 class="font-display font-extrabold text-[34px] sm:text-[40px] leading-[1.08] tracking-[-0.03em] text-ink">
-              A Simple Process.<br />
-              A Big <span class="text-orange">Impact.</span>
+        <!-- Section Intro -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
+          <div class="space-y-2.5">
+            <div class="eyebrow">My Workflow</div>
+            <h2 class="font-display font-extrabold text-[34px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-ink">
+              How Your Project <span class="text-orange">Comes Alive.</span>
             </h2>
-            <p class="text-ink-muted text-sm leading-relaxed max-w-xs">
-              Every project blends bold visual craft with clean frontend engineering using HTML5, Tailwind CSS, JavaScript, and Git.
-            </p>
+          </div>
+          <p class="text-xs sm:text-[13px] text-ink-muted max-w-xs leading-relaxed">
+            A clear 3-step client workflow from first idea to a high-converting live website.
+          </p>
+        </div>
+
+        <!-- Staggered Zig-Zag Step Panels -->
+        <div class="relative flex flex-col">
+
+          <!-- STEP 1: Top-Left Browser-Framed Panel -->
+          <div class="wf-card w-full lg:w-[64%] self-start reveal">
+            <!-- Minimal Browser Chrome -->
+            <div class="flex items-center gap-4 px-5 py-3 border-b border-white/10 bg-white/[0.03]">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+              </div>
+              <div class="flex-1 max-w-[260px] mx-auto bg-white/[0.06] border border-white/10 rounded-full px-3 py-1 text-[10px] text-white/50 text-center truncate">
+                prithvi.design / discovery-brief
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div class="sm:col-span-7 space-y-3">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF7A2F] block">STEP 1</span>
+                <h3 class="font-display font-bold text-2xl sm:text-[26px] text-ink leading-tight">Discovery &amp; Strategy</h3>
+                <div class="h-px w-full bg-white/10 my-2"></div>
+                <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+                  What goals, target clients, and brand story should your website communicate in the first 5 seconds?
+                </p>
+              </div>
+              <div class="sm:col-span-5 flex items-center justify-center">
+                <div class="relative w-[170px] h-[140px] flex items-center justify-center">
+                  <div aria-hidden="true" class="absolute w-28 h-28 rounded-full bg-orange/25 blur-[40px] pointer-events-none"></div>
+                  <canvas id="torus-canvas" width="240" height="190" class="w-full h-full"></canvas>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- Right 3-Step Vertical Timeline -->
-          <div class="lg:col-span-4 space-y-5 reveal">
-            <div class="flex items-start gap-4 group">
-              <span class="w-9 h-9 rounded-full border border-ink/25 group-hover:border-orange group-hover:bg-orange group-hover:text-white flex items-center justify-center font-display font-bold text-xs shrink-0 transition-all duration-300">01</span>
-              <div>
-                <h3 class="font-display font-bold text-base text-ink">Discover</h3>
-                <p class="text-xs sm:text-[13px] text-ink-muted mt-0.5 leading-relaxed">Understanding your vision, brand voice, and goals.</p>
+          <!-- Connector 1: 90-degree Glowing Orange L-Path (Top-Left -> Middle-Right) -->
+          <div aria-hidden="true" class="hidden lg:block w-full h-24 relative pointer-events-none">
+            <svg class="w-full h-full overflow-visible" viewBox="0 0 1000 96" preserveAspectRatio="none" fill="none">
+              <defs>
+                <filter id="wfGlow1" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+              <path d="M 300 0 L 300 36 Q 300 48 312 48 L 368 48 Q 380 48 380 60 L 380 96" stroke="#FF7A2F" stroke-width="2" filter="url(#wfGlow1)" />
+              <circle cx="300" cy="4" r="4.5" fill="#FF7A2F" filter="url(#wfGlow1)" />
+              <circle cx="380" cy="92" r="4.5" fill="#FF7A2F" filter="url(#wfGlow1)" />
+            </svg>
+          </div>
+          <div aria-hidden="true" class="lg:hidden h-8 w-0.5 mx-auto bg-gradient-to-b from-[#FF7A2F] to-[#FF7A2F]/40"></div>
+
+          <!-- STEP 2: Middle-Right Interactive Scope Selector Panel -->
+          <div class="wf-card w-full lg:w-[64%] self-end p-6 sm:p-8 reveal">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div class="sm:col-span-5 space-y-2.5">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF7A2F] block">STEP 2</span>
+                <h3 class="font-display font-bold text-2xl sm:text-[26px] text-ink leading-tight">Craft &amp; 3D Architecture</h3>
+                <p class="text-xs text-ink-muted leading-relaxed pt-1">
+                  Pick the focus layer — interactive UI, motion, or full-stack build.
+                </p>
+              </div>
+              <div class="sm:col-span-7 space-y-2.5" id="wf-options">
+                <div class="wf-option is-active" data-wf-choice="UI/UX &amp; Layout">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[18px] text-[#FF7A2F]">design_services</span>
+                    <span class="text-sm font-semibold text-ink">UI/UX &amp; Layout</span>
+                  </div>
+                  <span class="wf-radio"></span>
+                </div>
+                <div class="wf-option" data-wf-choice="3D &amp; Motion">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[18px] text-white/60">deployed_code</span>
+                    <span class="text-sm font-semibold text-ink">3D &amp; Motion</span>
+                  </div>
+                  <span class="wf-radio"></span>
+                </div>
+                <div class="wf-option" data-wf-choice="Full-Stack Launch">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[18px] text-white/60">terminal</span>
+                    <span class="text-sm font-semibold text-ink">Full-Stack Launch</span>
+                  </div>
+                  <span class="wf-radio"></span>
+                </div>
               </div>
             </div>
-            <div class="flex items-start gap-4 group">
-              <span class="w-9 h-9 rounded-full border border-ink/25 group-hover:border-orange group-hover:bg-orange group-hover:text-white flex items-center justify-center font-display font-bold text-xs shrink-0 transition-all duration-300">02</span>
-              <div>
-                <h3 class="font-display font-bold text-base text-ink">Create</h3>
-                <p class="text-xs sm:text-[13px] text-ink-muted mt-0.5 leading-relaxed">Designing bold, 3D animated &amp; responsive experiences.</p>
+          </div>
+
+          <!-- Connector 2: 90-degree Glowing Orange L-Path (Middle-Right -> Bottom-Left) -->
+          <div aria-hidden="true" class="hidden lg:block w-full h-24 relative pointer-events-none">
+            <svg class="w-full h-full overflow-visible" viewBox="0 0 1000 96" preserveAspectRatio="none" fill="none">
+              <defs>
+                <filter id="wfGlow2" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+              <path d="M 680 0 L 680 36 Q 680 48 668 48 L 532 48 Q 520 48 520 60 L 520 96" stroke="#FF7A2F" stroke-width="2" filter="url(#wfGlow2)" />
+              <circle cx="680" cy="4" r="4.5" fill="#FF7A2F" filter="url(#wfGlow2)" />
+              <circle cx="520" cy="92" r="4.5" fill="#FF7A2F" filter="url(#wfGlow2)" />
+            </svg>
+          </div>
+          <div aria-hidden="true" class="lg:hidden h-8 w-0.5 mx-auto bg-gradient-to-b from-[#FF7A2F] to-[#FF7A2F]/40"></div>
+
+          <!-- STEP 3: Bottom-Left Outcome & Conversion CTA Panel -->
+          <div class="wf-card w-full lg:w-[70%] self-start p-6 sm:p-8 reveal">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div class="sm:col-span-7 space-y-3">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF7A2F] block">STEP 3</span>
+                <h3 class="font-display font-bold text-2xl sm:text-[26px] text-ink leading-tight">Your Launch-Ready Site</h3>
+                <p class="text-xs sm:text-[13px] text-ink-muted leading-relaxed">
+                  Based on your goals, you receive a fast, responsive, 3D-animated website engineered to turn visitors into clients.
+                </p>
+                <div class="pt-2">
+                  <a href="#inquiry-form" class="inline-flex items-center gap-2 bg-[#F49D6A] hover:bg-orange text-[#111111] hover:text-white px-5 py-2.5 rounded-full text-xs font-bold tracking-wide transition-all duration-300 shadow-orange-glow">
+                    <span>Start Your Project</span>
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </a>
+                </div>
               </div>
-            </div>
-            <div class="flex items-start gap-4 group">
-              <span class="w-9 h-9 rounded-full border border-ink/25 group-hover:border-orange group-hover:bg-orange group-hover:text-white flex items-center justify-center font-display font-bold text-xs shrink-0 transition-all duration-300">03</span>
-              <div>
-                <h3 class="font-display font-bold text-base text-ink">Deliver</h3>
-                <p class="text-xs sm:text-[13px] text-ink-muted mt-0.5 leading-relaxed">Launching fast, polished websites ready to scale.</p>
+              <div class="sm:col-span-5 grid grid-cols-1 gap-2.5">
+                <div class="px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-orange/15 text-[#FF7A2F] flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">devices</span>
+                  </span>
+                  <div>
+                    <span class="text-xs font-bold text-ink block">100% Responsive</span>
+                    <span class="text-[11px] text-ink-muted">Mobile, tablet &amp; desktop</span>
+                  </div>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-orange/15 text-[#FF7A2F] flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">bolt</span>
+                  </span>
+                  <div>
+                    <span class="text-xs font-bold text-ink block">60fps Performance</span>
+                    <span class="text-[11px] text-ink-muted">Crisp &amp; fast-loading</span>
+                  </div>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-orange/15 text-[#FF7A2F] flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">trending_up</span>
+                  </span>
+                  <div>
+                    <span class="text-xs font-bold text-ink block">Conversion Focused</span>
+                    <span class="text-[11px] text-ink-muted">Direct email &amp; WhatsApp</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1778,67 +1863,109 @@
       render();
     })();
 
-    // 7. MINIMALIST 3D DIAGONAL VIDEO SHOWCASE STACK
-    const cards = Array.from(document.querySelectorAll("#showcase-stack .project-card"));
-    const counter = document.getElementById("proj-counter");
-    const activeTitleEl = document.getElementById("showcase-active-title");
-    const activeCatEl = document.getElementById("showcase-active-cat");
-    const playBtn = document.getElementById("showcase-play-btn");
-    let currentIdx = 0;
+    // 7. CONTINUOUS 3D REVOLVING CONCAVE GALLERY (BLURRY + STRETCHY EDGES, CLICK TO PLAY)
+    const concaveStage = document.getElementById("concave-stage");
+    const concaveWall = document.getElementById("concave-wall");
+    const cards = Array.from(document.querySelectorAll("#concave-wall .concave-card"));
+    const concaveTitle = document.getElementById("concave-title");
+    const concaveCat = document.getElementById("concave-cat");
+    const projCounter = document.getElementById("proj-counter");
+    const concavePlayBtn = document.getElementById("concave-play-btn");
 
-    const renderStack = () => {
+    let phase = 3.0;
+    let nudge = 0;
+    let isHoveringWall = false;
+    let activeCenterIdx = 3;
+
+    if (concaveStage) {
+      concaveStage.addEventListener("mouseenter", () => { isHoveringWall = true; });
+      concaveStage.addEventListener("mouseleave", () => { isHoveringWall = false; });
+    }
+
+    const prevBtn = document.getElementById("proj-prev");
+    const nextBtn = document.getElementById("proj-next");
+    if (prevBtn) prevBtn.addEventListener("click", () => { nudge -= 1; });
+    if (nextBtn) nextBtn.addEventListener("click", () => { nudge += 1; });
+    if (concavePlayBtn) concavePlayBtn.addEventListener("click", () => { if (cards[activeCenterIdx]) openModal(cards[activeCenterIdx]); });
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => openModal(card));
+    });
+
+    (function animateConcaveWall() {
       const total = cards.length;
-      cards.forEach((card, i) => {
-        const offset = (i - currentIdx + total) % total;
-        const vid = card.querySelector("video");
-        if (offset === 0) {
-          card.dataset.slot = "0";
-          if (vid) vid.play().catch(() => {});
-        } else if (offset === 1) {
-          card.dataset.slot = "1";
-          if (vid) vid.pause();
-        } else if (offset === 2) {
-          card.dataset.slot = "2";
-          if (vid) vid.pause();
-        } else {
-          card.dataset.slot = "hidden";
-          if (vid) vid.pause();
+      if (total && concaveWall) {
+        if (!isHoveringWall) {
+          phase += 0.0042;
         }
-      });
-      const active = cards[currentIdx];
-      if (counter) counter.textContent = `${String(currentIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-      if (activeTitleEl && active) activeTitleEl.textContent = active.dataset.title || "";
-      if (activeCatEl && active) activeCatEl.textContent = active.dataset.category || "";
-    };
+        if (Math.abs(nudge) > 0.001) {
+          const step = nudge * 0.12;
+          phase += step;
+          nudge -= step;
+        }
 
-    const goToProject = (idx) => {
-      const total = cards.length;
-      currentIdx = (idx + total) % total;
-      renderStack();
-    };
+        const sampleW = cards[0].offsetWidth || 190;
+        const stepX = sampleW * 1.1;
+        let closestDist = 999;
+        let closestIdx = 0;
 
-    document.getElementById("proj-prev").addEventListener("click", () => goToProject(currentIdx - 1));
-    document.getElementById("proj-next").addEventListener("click", () => goToProject(currentIdx + 1));
-    if (playBtn) playBtn.addEventListener("click", () => { if (cards[currentIdx]) openModal(cards[currentIdx]); });
+        cards.forEach((card, i) => {
+          let d = ((i - phase) % total + total) % total;
+          if (d > total / 2) d -= total;
+          const absD = Math.abs(d);
 
-    cards.forEach((card, i) => {
-      const vid = card.querySelector("video");
-      card.addEventListener("mouseenter", () => {
-        if (vid && card.dataset.slot !== "hidden") vid.play().catch(() => {});
-      });
-      card.addEventListener("mouseleave", () => {
-        if (vid && card.dataset.slot !== "0") vid.pause();
-      });
-      card.addEventListener("click", () => {
-        if (card.dataset.slot === "0") {
-          openModal(card);
-        } else if (card.dataset.slot === "1" || card.dataset.slot === "2") {
-          goToProject(i);
+          if (absD < closestDist) {
+            closestDist = absD;
+            closestIdx = i;
+          }
+
+          const x = d * stepX;
+          const z = Math.pow(absD, 1.45) * 26 - 48;
+          const rotY = -d * 11.5;
+          const scaleY = 0.84 + Math.pow(absD / 3.2, 1.45) * 0.34;
+          const scaleX = 1.0 - Math.pow(absD / 3.5, 2) * 0.08;
+          const blurPx = Math.max(0, (absD - 1.15) * 1.65);
+          const bright = Math.max(0.68, 1.05 - absD * 0.1);
+          const opacity = absD > 3.1 ? Math.max(0, 1 - (absD - 3.1) / 0.4) : 1;
+          const zIndex = Math.round(30 - absD * 5);
+
+          card.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), -50%, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
+          card.style.filter = `blur(${blurPx.toFixed(2)}px) brightness(${bright.toFixed(2)})`;
+          card.style.opacity = opacity.toFixed(3);
+          card.style.zIndex = String(zIndex);
+          card.style.pointerEvents = opacity < 0.25 ? "none" : "auto";
+        });
+
+        if (closestIdx !== activeCenterIdx) {
+          activeCenterIdx = closestIdx;
+          const active = cards[activeCenterIdx];
+          if (concaveTitle && active) concaveTitle.textContent = active.dataset.title || "";
+          if (concaveCat && active) concaveCat.textContent = active.dataset.category || "";
+          if (projCounter) projCounter.textContent = `${String(activeCenterIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        }
+      }
+      requestAnimationFrame(animateConcaveWall);
+    })();
+
+    // Interactive Workflow Step 2 Radio Options
+    document.querySelectorAll("#wf-options .wf-option").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        document.querySelectorAll("#wf-options .wf-option").forEach((o) => {
+          o.classList.remove("is-active");
+          const ic = o.querySelector(".material-symbols-outlined");
+          if (ic) {
+            ic.classList.remove("text-[#FF7A2F]");
+            ic.classList.add("text-white/60");
+          }
+        });
+        opt.classList.add("is-active");
+        const activeIc = opt.querySelector(".material-symbols-outlined");
+        if (activeIc) {
+          activeIc.classList.remove("text-white/60");
+          activeIc.classList.add("text-[#FF7A2F]");
         }
       });
     });
-
-    renderStack();
 
     // 8. FULLSCREEN VIDEO MODAL
     const modal = document.getElementById("video-modal");
@@ -1983,68 +2110,35 @@
       });
     }
 
-    // 10. TOP SCROLL PROGRESS BAR, 3D CROWN PARALLAX & SCROLL-LINKED 3D DEPTH
+    // 10. TOP SCROLL PROGRESS BAR & LIGHTWEIGHT 60FPS PARALLAX
     const progressBar = document.getElementById("scroll-progress");
     const bgOrbits = document.getElementById("bg-orbits");
     const bgCrown = document.getElementById("parallax-bg-img");
-    const scrollSections = Array.from(document.querySelectorAll("main > section:not(#portfolio):not(#contact)"));
-    let targetMouseX = 0, targetMouseY = 0;
-    let curMouseX = 0, curMouseY = 0;
-    let curScrollY = window.scrollY;
+    let scrollTicking = false;
 
-    window.addEventListener("mousemove", (e) => {
-      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-    }, { passive: true });
+    const updateParallax = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollNorm = Math.min(1, scrollTop / docHeight);
+      if (progressBar) progressBar.style.width = `${scrollNorm * 100}%`;
+      if (bgCrown) {
+        const py = (scrollNorm - 0.5) * -70;
+        const scale = 1.06 + scrollNorm * 0.06;
+        bgCrown.style.transform = `translate3d(0, ${py.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+      }
+      if (bgOrbits) {
+        bgOrbits.style.transform = `translate3d(0, ${(scrollTop * -0.06).toFixed(1)}px, 0)`;
+      }
+      scrollTicking = false;
+    };
 
     window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-      if (progressBar) progressBar.style.width = `${pct}%`;
-      if (bgOrbits) bgOrbits.style.transform = `translate3d(${targetMouseX * -14}px, ${scrollTop * -0.09}px, 0)`;
+      if (!scrollTicking) {
+        requestAnimationFrame(updateParallax);
+        scrollTicking = true;
+      }
     }, { passive: true });
-
-    (function parallax3DLoop() {
-      curMouseX += (targetMouseX - curMouseX) * 0.06;
-      curMouseY += (targetMouseY - curMouseY) * 0.06;
-      curScrollY += (window.scrollY - curScrollY) * 0.09;
-
-      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const scrollNorm = curScrollY / docHeight;
-
-      if (bgCrown) {
-        const py = (scrollNorm - 0.5) * -90;
-        const px = curMouseX * -24;
-        const my = curMouseY * -16;
-        const rotY = curMouseX * 3.8;
-        const rotX = -curMouseY * 3.2 + (scrollNorm - 0.5) * 4;
-        const scale = 1.07 + scrollNorm * 0.09;
-        bgCrown.style.transform = `translate3d(${px}px, ${py + my}px, 0) scale(${scale.toFixed(4)}) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-      }
-
-      if (bgOrbits) {
-        bgOrbits.style.transform = `translate3d(${curMouseX * -18}px, ${curScrollY * -0.08 + curMouseY * -10}px, 0)`;
-      }
-
-      // Continuous subtle 3D scroll tilt on each section's primary container
-      const vh = window.innerHeight;
-      scrollSections.forEach((sec) => {
-        const inner = sec.firstElementChild;
-        if (!inner) return;
-        const rect = sec.getBoundingClientRect();
-        const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const clamped = Math.max(-1.2, Math.min(1.2, centerOffset));
-        if (Math.abs(clamped) < 1.15) {
-          const rx = clamped * 2.6;
-          const tz = -Math.abs(clamped) * 18;
-          const ty = clamped * 12;
-          inner.style.transform = `perspective(1400px) translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg)`;
-        }
-      });
-
-      requestAnimationFrame(parallax3DLoop);
-    })();
+    updateParallax();
 
     // 11. CUSTOM MAGNETIC ORANGE CURSOR (Desktop)
     (function initCursor() {
